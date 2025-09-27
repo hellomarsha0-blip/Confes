@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mau Confess?</title>
+    <style>
+        /* Reset dan dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Hati bertebaran */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #ff4d6d;
+            transform: rotate(45deg);
+            opacity: 0.7;
+            animation: float 5s infinite ease-in-out;
+        }
+        
+        .heart:before, .heart:after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background-color: #ff4d6d;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -10px;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(45deg); }
+            50% { transform: translateY(-20px) rotate(45deg); }
+        }
+        
+        /* Navbar */
+        nav {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            justify-content: flex-end;
+            padding: 10px 0;
+            margin-bottom: 20px;
+        }
+        
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            padding: 8px 15px;
+            margin-left: 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #8a2be2;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+        
+        /* Container utama */
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Judul utama */
+        .main-title {
+            font-size: 2.5rem;
+            color: #ff4d6d;
+            margin-bottom: 30px;
+            font-family: 'Dancing Script', cursive;
+            animation: fadeIn 2s, heartbeat 2s infinite;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.1); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Tombol utama */
+        .main-btn {
+            background: linear-gradient(45deg, #ff4d6d, #c71585);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(199, 21, 133, 0.4);
+        }
+        
+        .main-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(199, 21, 133, 0.6);
+        }
+        
+        /* Form */
+        .form-container {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .form-step {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .form-step.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #8a2be2;
+            font-weight: bold;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0b0ff;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus {
+            border-color: #c71585;
+            outline: none;
+        }
+        
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .form-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .yes-btn {
+            background: #ff4d6d;
+            color: white;
+        }
+        
+        .no-btn {
+            background: #e0b0ff;
+            color: #8a2be2;
+        }
+        
+        .next-btn {
+            background: linear-gradient(45deg, #ff4d6d, #c71585);
+            color: white;
+        }
+        
+        .form-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Pesan terima kasih */
+        .thank-you {
+            display: none;
+            animation: fadeIn 1s, heartbeat 2s infinite;
+            font-size: 1.5rem;
+            color: #ff4d6d;
+            margin-top: 20px;
+        }
+        
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            text-align: left;
+        }
+        
+        .dashboard h2 {
+            color: #ff4d6d;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .confess-list {
+            list-style: none;
+        }
+        
+        .confess-item {
+            background: rgba(255, 240, 245, 0.8);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #ff4d6d;
+            animation: fadeIn 0.5s;
+        }
+        
+        .confess-item span {
+            color: #c71585;
+            font-weight: bold;
+        }
+        
+        /* Footer */
+        footer {
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Hati bertebaran -->
+    <div id="hearts-container"></div>
+    
+    <!-- Navbar -->
+    <nav>
+        <button class="nav-btn" id="login-admin">Login Admin</button>
+        <button class="nav-btn" id="login-vip">Login VIP</button>
+        <button class="nav-btn" id="beli-vip">Beli VIP</button>
+    </nav>
+    
+    <!-- Container utama -->
+    <div class="container">
+        <!-- Halaman utama -->
+        <div id="home-page">
+            <h1 class="main-title">Mau Confess?</h1>
+            <button class="main-btn" id="mulai-confess">Mulai Confess</button>
+        </div>
+        
+        <!-- Form confess -->
+        <div class="form-container" id="form-confess">
+            <!-- Step 1: Nama -->
+            <div class="form-step active" id="step-1">
+                <div class="form-group">
+                    <label for="nama">Siapa namamu?</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama kamu">
+                </div>
+                <button class="main-btn next-btn" id="next-1">Lanjut</button>
+            </div>
+            
+            <!-- Step 2: Punya crush? -->
+            <div class="form-step" id="step-2">
+                <div class="form-group">
+                    <label>Apakah kamu punya crush?</label>
+                    <div class="btn-group">
+                        <button class="form-btn yes-btn" id="ya-crush">Iya</button>
+                        <button class="form-btn no-btn" id="tidak-crush">Tidak</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 3: Detail crush (hanya muncul jika jawab Iya) -->
+            <div class="form-step" id="step-3">
+                <div class="form-group">
+                    <label for="ciri-ciri">Tuliskan ciri-ciri crush-mu</label>
+                    <input type="text" id="ciri-ciri" placeholder="Contoh: rambut panjang, ceria">
+                </div>
+                <div class="form-group">
+                    <label for="nama-crush">Siapa nama crush-mu?</label>
+                    <input type="text" id="nama-crush" placeholder="Masukkan nama crush kamu">
+                </div>
+                <button class="main-btn next-btn" id="kirim-confess">Kirim Confess</button>
+            </div>
+            
+            <!-- Step 4: Tidak punya crush -->
+            <div class="form-step" id="step-4">
+                <p>Terima kasih sudah mengisi form confess!</p>
+                <button class="main-btn" id="kembali-awal">Kembali ke Awal</button>
+            </div>
+        </div>
+        
+        <!-- Pesan terima kasih -->
+        <div class="thank-you" id="thank-you">
+            Terima kasih sudah ngisi ❤️ Semoga cintamu terbalas ~
+        </div>
+        
+        <!-- Dashboard -->
+        <div class="dashboard" id="dashboard">
+            <h2>Dashboard Confess</h2>
+            <ul class="confess-list" id="confess-list">
+                <!-- Data confess akan ditampilkan di sini -->
+            </ul>
+            <button class="main-btn" id="logout">Logout</button>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        Made with ❤️ by Mush'ab
+    </footer>
+
+    <script>
+        // Data confess (disimulasikan database)
+        let confessData = [];
+        let currentUser = null;
+        
+        // Generate hati bertebaran
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts-container');
+            const heartCount = 15;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                // Posisi acak
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const size = Math.random() * 10 + 10;
+                const delay = Math.random() * 5;
+                
+                heart.style.left = `${left}%`;
+                heart.style.top = `${top}%`;
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                heart.style.animationDelay = `${delay}s`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Navigasi form
+        function showStep(stepNumber) {
+            // Sembunyikan semua step
+            document.querySelectorAll('.form-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            
+            // Tampilkan step yang diminta
+            document.getElementById(`step-${stepNumber}`).classList.add('active');
+        }
+        
+        // Tampilkan pesan terima kasih
+        function showThankYou() {
+            document.getElementById('form-confess').style.display = 'none';
+            document.getElementById('thank-you').style.display = 'block';
+            
+            // Setelah 3 detik, kembali ke halaman utama
+            setTimeout(() => {
+                document.getElementById('thank-you').style.display = 'none';
+                document.getElementById('home-page').style.display = 'block';
+            }, 3000);
+        }
+        
+        // Tampilkan dashboard
+        function showDashboard() {
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('form-confess').style.display = 'none';
+            document.getElementById('thank-you').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            
+            // Tampilkan data confess
+            updateConfessList();
+        }
+        
+        // Update daftar confess di dashboard
+        function updateConfessList() {
+            const confessList = document.getElementById('confess-list');
+            confessList.innerHTML = '';
+            
+            confessData.forEach(confess => {
+                const listItem = document.createElement('li');
+                listItem.classList.add('confess-item');
+                
+                if (confess.crush) {
+                    listItem.innerHTML = `👉 <span>${confess.nama}</span> suka <span>${confess.namaCrush}</span> 💖 (ciri: ${confess.ciri})`;
+                } else {
+                    listItem.innerHTML = `👉 <span>${confess.nama}</span> tidak punya crush saat ini`;
+                }
+                
+                confessList.appendChild(listItem);
+            });
+        }
+        
+        // Login sederhana
+        function login(role) {
+            const password = prompt(`Masukkan password ${role}:`);
+            let correctPassword = '';
+            
+            if (role === 'Admin') {
+                correctPassword = 'admin123';
+            } else if (role === 'VIP') {
+                correctPassword = 'vip123';
+            }
+            
+            if (password === correctPassword) {
+                currentUser = role;
+                alert(`Login ${role} berhasil!`);
+                showDashboard();
+            } else {
+                alert('Password salah!');
+            }
+        }
+        
+        // Event listeners setelah DOM siap
+        document.addEventListener('DOMContentLoaded', function() {
+            createHearts();
+            
+            // Tombol mulai confess
+            document.getElementById('mulai-confess').addEventListener('click', function() {
+                document.getElementById('home-page').style.display = 'none';
+                document.getElementById('form-confess').style.display = 'block';
+                showStep(1);
+            });
+            
+            // Navigasi form step 1 -> 2
+            document.getElementById('next-1').addEventListener('click', function() {
+                const nama = document.getElementById('nama').value.trim();
+                if (nama === '') {
+                    alert('Harap isi nama kamu!');
+                    return;
+                }
+                showStep(2);
+            });
+            
+            // Punya crush -> step 3
+            document.getElementById('ya-crush').addEventListener('click', function() {
+                showStep(3);
+            });
+            
+            // Tidak punya crush -> step 4
+            document.getElementById('tidak-crush').addEventListener('click', function() {
+                const nama = document.getElementById('nama').value.trim();
+                
+                // Simpan data
+                confessData.push({
+                    nama: nama,
+                    crush: false
+                });
+                
+                showStep(4);
+            });
+            
+            // Kirim confess
+            document.getElementById('kirim-confess').addEventListener('click', function() {
+                const nama = document.getElementById('nama').value.trim();
+                const ciri = document.getElementById('ciri-ciri').value.trim();
+                const namaCrush = document.getElementById('nama-crush').value.trim();
+                
+                if (ciri === '' || namaCrush === '') {
+                    alert('Harap isi semua field!');
+                    return;
+                }
+                
+                // Simpan data
+                confessData.push({
+                    nama: nama,
+                    crush: true,
+                    ciri: ciri,
+                    namaCrush: namaCrush
+                });
+                
+                showThankYou();
+            });
+            
+            // Kembali ke awal dari step 4
+            document.getElementById('kembali-awal').addEventListener('click', function() {
+                document.getElementById('form-confess').style.display = 'none';
+                document.getElementById('home-page').style.display = 'block';
+            });
+            
+            // Login Admin
+            document.getElementById('login-admin').addEventListener('click', function() {
+                login('Admin');
+            });
+            
+            // Login VIP
+            document.getElementById('login-vip').addEventListener('click', function() {
+                login('VIP');
+            });
+            
+            // Beli VIP
+            document.getElementById('beli-vip').addEventListener('click', function() {
+                window.open('https://wa.me/6285285530315?text=Halo,%20saya%20ingin%20beli%20VIP%20Confess', '_blank');
+            });
+            
+            // Logout dari dashboard
+            document.getElementById('logout').addEventListener('click', function() {
+                currentUser = null;
+                document.getElementById('dashboard').style.display = 'none';
+                document.getElementById('home-page').style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>
